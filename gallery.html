@@ -218,5 +218,56 @@
 </footer>
 
 <script src="js/main.js"></script>
+  
+<section class="school-gallery">
+  <h2>Our School Gallery</h2>
+  <p>Glimpses of activities and memories at our school</p>
+
+  <div class="gallery-grid">
+    <img src="/a1.jpeg" alt="School photograph 1">
+    <img src="/a2.jpeg" alt="School photograph 2">
+    <img src="/a3.jpeg" alt="School photograph 3">
+    <img src="/a4.jpeg" alt="School photograph 4">
+    <img src="/a5.jpeg" alt="School photograph 5">
+    <img src="/a6.jpeg" alt="School photograph 6">
+    <img src="/a7.jpeg" alt="School photograph 7">
+    <img src="/a8.jpeg" alt="School photograph 8">
+    <img src="/a9.jpeg" alt="School photograph 9">
+    <img src="/a10.jpeg" alt="School photograph 10">
+    <img src="/a11.jpeg" alt="School photograph 11">
+    <img src="/a12.jpeg" alt="School photograph 12">
+    <img src="/a13.jpeg" alt="School photograph 13">
+    <img src="/a14.jpeg" alt="School photograph 14">
+    <img src="/a15.jpeg" alt="School photograph 15">
+    <img src="/a16.jpeg" alt="School photograph 16">
+  </div>
+</section>
+
+<style>
+.school-gallery {
+  padding: 40px 5%;
+  text-align: center;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+
 </body>
 </html>
