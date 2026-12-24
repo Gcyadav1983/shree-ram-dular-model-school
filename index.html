@@ -7,6 +7,7 @@
 <title>Shree Ram Dular Model School</title>
 
 <style>
+
 :root{
 --primary:#142747;
 --secondary:#29466c;
@@ -45,6 +46,8 @@ max-width:1200px;
 margin:auto;
 }
 
+/* TOP BAR */
+
 .topbar{
 background:var(--primary);
 color:white;
@@ -52,6 +55,8 @@ padding:8px;
 text-align:center;
 font-size:14px;
 }
+
+/* HEADER */
 
 header{
 background:white;
@@ -70,12 +75,32 @@ flex-wrap:wrap;
 gap:10px;
 }
 
+/* ORIGINAL SCHOOL LOGO */
+
 .logo{
-font-size:23px;
+display:flex;
+align-items:center;
+gap:12px;
+font-size:22px;
 font-weight:bold;
 color:var(--primary);
 text-decoration:none;
 }
+
+.school-logo{
+width:75px;
+height:75px;
+object-fit:contain;
+border-radius:50%;
+background:white;
+flex-shrink:0;
+}
+
+.logo-text{
+line-height:1.2;
+}
+
+/* NAVIGATION */
 
 nav{
 background:var(--primary);
@@ -97,6 +122,8 @@ nav a:hover{
 background:var(--secondary);
 }
 
+/* BUTTONS */
+
 .btn{
 display:inline-block;
 padding:11px 18px;
@@ -109,6 +136,10 @@ cursor:pointer;
 margin:4px;
 }
 
+.btn:hover{
+opacity:.9;
+}
+
 .gold{
 background:var(--gold);
 color:#142747;
@@ -119,10 +150,13 @@ font-weight:bold;
 background:var(--red);
 }
 
+/* HOMEPAGE BANNER */
+
 .hero{
 background:linear-gradient(120deg,#142747,#29466c);
 color:white;
 padding:70px 0;
+scroll-margin-top:150px;
 }
 
 .hero-content{
@@ -137,16 +171,18 @@ font-size:48px;
 line-height:1.15;
 }
 
-.hero img{
+.campus-photo{
 width:100%;
 height:400px;
 object-fit:cover;
 border-radius:20px;
 }
 
+/* GENERAL SECTIONS */
+
 section{
 padding:60px 0;
-scroll-margin-top:90px;
+scroll-margin-top:160px;
 }
 
 section:nth-child(even){
@@ -176,6 +212,40 @@ box-shadow:0 4px 15px #0001;
 color:var(--primary);
 }
 
+/* CHAIRMAN AND PRINCIPAL */
+
+.leadership-section{
+display:grid;
+grid-template-columns:300px 1fr;
+gap:35px;
+align-items:center;
+background:white;
+padding:30px;
+border-radius:16px;
+border:1px solid #dce3ec;
+box-shadow:0 4px 15px #0001;
+}
+
+.leadership-photo{
+width:100%;
+height:350px;
+object-fit:contain;
+background:#f5f7fb;
+border-radius:12px;
+}
+
+.leadership-content h3{
+color:var(--primary);
+font-size:24px;
+}
+
+.designation{
+color:var(--red);
+font-weight:bold;
+}
+
+/* SCHOOL PHOTO GALLERY */
+
 .gallery{
 display:grid;
 grid-template-columns:repeat(3,1fr);
@@ -196,6 +266,7 @@ height:230px;
 object-fit:cover;
 cursor:pointer;
 transition:.3s;
+display:block;
 }
 
 .gallery img:hover{
@@ -206,6 +277,8 @@ transform:scale(1.04);
 padding:10px;
 text-align:center;
 }
+
+/* TABLES */
 
 table{
 width:100%;
@@ -230,6 +303,8 @@ color:white;
 overflow-x:auto;
 }
 
+/* ADMISSION FORM */
+
 input,textarea,select{
 width:100%;
 padding:12px;
@@ -239,11 +314,15 @@ margin:6px 0 15px;
 font:inherit;
 }
 
+/* CBSE DISCLOSURE */
+
 .disclosure-heading{
 border-left:5px solid var(--red);
 padding-left:12px;
 margin-top:40px;
 }
+
+/* FOOTER */
 
 footer{
 background:var(--primary);
@@ -251,6 +330,8 @@ color:white;
 padding:40px 0;
 text-align:center;
 }
+
+/* WHATSAPP */
 
 .whatsapp{
 position:fixed;
@@ -265,6 +346,8 @@ font-weight:bold;
 box-shadow:0 4px 12px #0004;
 z-index:99;
 }
+
+/* FULL SCREEN IMAGE VIEWER */
 
 #imageViewer{
 display:none;
@@ -288,7 +371,10 @@ object-fit:contain;
 margin:15px;
 }
 
+/* TABLET DESIGN */
+
 @media(max-width:850px){
+
 .hero-content{
 grid-template-columns:1fr;
 }
@@ -301,12 +387,36 @@ grid-template-columns:repeat(2,1fr);
 font-size:36px;
 }
 
-.hero img{
+.campus-photo{
 height:300px;
 }
+
+.leadership-section{
+grid-template-columns:1fr;
 }
 
+.leadership-photo{
+max-width:350px;
+height:300px;
+margin:auto;
+display:block;
+}
+
+.logo{
+font-size:18px;
+}
+
+.school-logo{
+width:60px;
+height:60px;
+}
+
+}
+
+/* MOBILE DESIGN */
+
 @media(max-width:550px){
+
 .grid,.gallery{
 grid-template-columns:1fr;
 }
@@ -317,175 +427,440 @@ padding:8px;
 
 section{
 padding:40px 0;
+scroll-margin-top:220px;
 }
 
 .hero h1{
 font-size:30px;
 }
 
-.hero img{
+.campus-photo{
 height:230px;
 }
+
+.logo{
+font-size:15px;
+}
+
+.school-logo{
+width:50px;
+height:50px;
+}
+
+.leadership-section{
+padding:18px;
+}
+
+.leadership-photo{
+height:280px;
+}
+
+.header-content{
+justify-content:center;
+}
+
 }
 
 @media print{
-header,footer,.whatsapp,.hero{
+
+header,
+footer,
+.whatsapp,
+.hero{
 display:none;
 }
+
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- TOP CONTACT BAR -->
+
 <div class="topbar">
-Khanja Halt Road, Bantariya, Phoolpur, Azamgarh, UP - 223222
+
+Khanja Halt Road, Bantariya, Phoolpur,
+Azamgarh, UP - 223222
+
 <br>
-<a href="tel:8756123013">8756123013</a> |
+
+<a href="tel:8756123013">
+8756123013
+</a>
+
+|
+
 <a href="mailto:Surendraprasad13046@gmail.com">
 Surendraprasad13046@gmail.com
 </a>
+
 </div>
 
+
+<!-- HEADER AND ORIGINAL SCHOOL LOGO -->
+
 <header>
+
 <div class="container header-content">
 
 <a class="logo" href="#home">
+
+<img
+src="school-logo.jpeg"
+alt="Shree Ram Dular Model School Logo"
+class="school-logo">
+
+<span class="logo-text">
+
 SHREE RAM DULAR MODEL SCHOOL
+
+</span>
+
 </a>
 
 <div>
-<a class="btn gold" href="#admission">Admissions</a>
-<a class="btn red" href="#disclosure">
-Mandatory Public Disclosure
+
+<a class="btn gold" href="#admission">
+
+Admissions
+
 </a>
+
+<a class="btn red" href="#disclosure">
+
+Mandatory Public Disclosure
+
+</a>
+
 </div>
 
 </div>
+
+
+<!-- NAVIGATION MENU -->
 
 <nav>
+
 <div class="container">
+
 <a href="#home">Home</a>
+
 <a href="#about">About Us</a>
+
+<a href="#chairman">Chairman</a>
+
 <a href="#principal">Principal</a>
+
 <a href="#academics">Academics</a>
+
 <a href="#facilities">Facilities</a>
+
 <a href="#faculty">Faculty</a>
+
 <a href="#students">Student Corner</a>
+
 <a href="#gallery">Gallery</a>
+
 <a href="#admission">Admission</a>
+
 <a href="#disclosure">Public Disclosure</a>
+
 <a href="#contact">Contact</a>
+
 </div>
+
 </nav>
+
 </header>
+
 
 <main>
 
-<!-- HOME -->
+
+<!-- HOMEPAGE WITH CAMPUS PHOTO -->
 
 <div class="hero" id="home">
+
 <div class="container hero-content">
 
 <div>
-<p>WELCOME TO OUR SCHOOL</p>
-
-<h1>SHREE RAM DULAR MODEL SCHOOL</h1>
 
 <p>
-A welcoming school community committed to learning,
-discipline, character and the development of every child.
+
+WELCOME TO OUR SCHOOL
+
+</p>
+
+<h1>
+
+SHREE RAM DULAR MODEL SCHOOL
+
+</h1>
+
+<p>
+
+A welcoming school community committed
+to learning, discipline, character and
+the development of every child.
+
 </p>
 
 <a class="btn gold" href="#admission">
+
 Admission Enquiry
+
 </a>
 
 <a class="btn" href="#disclosure">
+
 Public Disclosure
+
 </a>
-</div>
-
-<img src="a1.jpeg"
-alt="Shree Ram Dular Model School"
-onerror="this.style.display='none'">
 
 </div>
+
+<img
+src="campus.jpeg"
+alt="Shree Ram Dular Model School Campus"
+class="campus-photo"
+fetchpriority="high">
+
+</div>
+
 </div>
 
 
 <!-- ABOUT SCHOOL -->
 
 <section id="about">
+
 <div class="container">
 
 <h2>About Our School</h2>
 
 <p>
-Shree Ram Dular Model School aims to provide a supportive
-environment where children learn, grow and develop
-their abilities.
+
+Shree Ram Dular Model School aims to provide
+a supportive environment where children
+learn, grow and develop their abilities.
+
 </p>
 
 <p>
-We encourage academic excellence, discipline,
-respect, integrity, curiosity and care for others.
+
+We encourage academic excellence,
+discipline, respect, integrity, curiosity
+and care for others.
+
 </p>
 
 <div class="grid">
 
 <div class="card">
+
 <h3>Our Vision</h3>
+
 <p>
-To nurture confident, responsible and lifelong learners.
+
+To nurture confident, responsible
+and lifelong learners.
+
 </p>
+
 </div>
 
 <div class="card">
+
 <h3>Our Mission</h3>
+
 <p>
-To support academic learning, good values and
-all-round development.
+
+To support academic learning,
+good values and all-round development.
+
 </p>
+
 </div>
 
 <div class="card">
+
 <h3>Our Values</h3>
+
 <p>
-Respect, discipline, integrity, curiosity and
-care for others.
+
+Respect, discipline, integrity,
+curiosity and care for others.
+
 </p>
+
 </div>
 
 </div>
+
 </div>
+
 </section>
 
 
-<!-- PRINCIPAL -->
+<!-- CHAIRMAN'S MESSAGE WITH PHOTO -->
+
+<section id="chairman">
+
+<div class="container">
+
+<h2>Chairman's Message</h2>
+
+<div class="leadership-section">
+
+<div>
+
+<img
+src="chairman.jpeg"
+alt="Chairman of Shree Ram Dular Model School"
+class="leadership-photo"
+loading="lazy">
+
+</div>
+
+<div class="leadership-content">
+
+<p>
+
+Welcome to Shree Ram Dular Model School.
+We believe that education is the foundation
+of a strong and responsible society.
+
+</p>
+
+<p>
+
+Our aim is to provide a supportive learning
+environment where every child can develop
+knowledge, confidence, discipline,
+creativity and strong moral values.
+
+</p>
+
+<p>
+
+We are committed to working together with
+parents, teachers and students to encourage
+academic excellence and all-round development.
+
+</p>
+
+<p>
+
+We wish all our students a bright,
+successful and meaningful future.
+
+</p>
+
+<h3>Chairman</h3>
+
+<p class="designation">
+
+Shree Ram Dular Model School
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PRINCIPAL'S MESSAGE WITH PHOTO -->
 
 <section id="principal">
+
 <div class="container">
 
 <h2>Principal's Message</h2>
 
-<p>
-We believe that education should build knowledge,
-confidence, good character and curiosity.
-We work together with families to support every student.
-</p>
+<div class="leadership-section">
 
-<h3>Mrs. PRATIMA YADAV</h3>
-<p>M.A., B.Ed.</p>
-<p>Principal</p>
+<div>
+
+<img
+src="principal.jpeg"
+alt="Mrs. Pratima Yadav - Principal"
+class="leadership-photo"
+loading="lazy">
 
 </div>
+
+<div class="leadership-content">
+
+<p>
+
+We believe that education should build
+knowledge, confidence, good character
+and curiosity.
+
+</p>
+
+<p>
+
+Our school aims to create a welcoming
+environment where students feel encouraged
+to learn, explore and develop their abilities.
+
+</p>
+
+<p>
+
+We work together with families to support
+every student in achieving academic progress
+and personal growth.
+
+</p>
+
+<p>
+
+Through discipline, dedication, respect
+and continuous learning, we encourage
+our students to become responsible
+and confident individuals.
+
+</p>
+
+<h3>
+
+Mrs. PRATIMA YADAV
+
+</h3>
+
+<p class="designation">
+
+M.A., B.Ed.
+
+</p>
+
+<p class="designation">
+
+Principal
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
 </section>
 
 
 <!-- ACADEMICS -->
 
 <section id="academics">
+
 <div class="container">
 
 <h2>Academic Programmes</h2>
@@ -493,37 +868,55 @@ We work together with families to support every student.
 <div class="grid">
 
 <div class="card">
+
 <h3>Foundational Learning</h3>
+
 <p>
-Age-appropriate activities and basic literacy
-and numeracy.
+
+Age-appropriate activities and basic
+literacy and numeracy.
+
 </p>
+
 </div>
 
 <div class="card">
+
 <h3>School Academics</h3>
+
 <p>
+
 Classroom learning, regular assessment
 and subject understanding.
+
 </p>
+
 </div>
 
 <div class="card">
+
 <h3>Student Development</h3>
+
 <p>
-Opportunities for communication, creativity
-and participation.
+
+Opportunities for communication,
+creativity and participation.
+
 </p>
+
 </div>
 
 </div>
+
 </div>
+
 </section>
 
 
-<!-- FACILITIES -->
+<!-- SCHOOL INFRASTRUCTURE -->
 
 <section id="facilities">
+
 <div class="container">
 
 <h2>School Infrastructure & Facilities</h2>
@@ -531,63 +924,100 @@ and participation.
 <div class="grid">
 
 <div class="card">
+
 <h3>Classrooms</h3>
-<p>14 classrooms, size recorded as 47 sq. m.</p>
+
+<p>
+
+14 classrooms, size recorded as
+47 sq. m.
+
+</p>
+
 </div>
 
 <div class="card">
+
 <h3>Laboratories</h3>
-<p>6 laboratories, size recorded as 56 sq. m.</p>
+
+<p>
+
+6 laboratories, size recorded as
+56 sq. m.
+
+</p>
+
 </div>
 
 <div class="card">
+
 <h3>Internet Facility</h3>
+
 <p>Available</p>
+
 </div>
 
 <div class="card">
+
 <h3>Campus Area</h3>
+
 <p>6010 sq. m.</p>
+
 </div>
 
 <div class="card">
+
 <h3>Girls' Toilets</h3>
+
 <p>4</p>
+
 </div>
 
 <div class="card">
+
 <h3>Boys' Toilets</h3>
+
 <p>4</p>
+
 </div>
 
 </div>
+
 </div>
+
 </section>
 
 
 <!-- FACULTY -->
 
 <section id="faculty">
+
 <div class="container">
 
 <h2>Our Faculty</h2>
 
 <p>
-Teaching staff information is available in
-the Mandatory Public Disclosure section.
+
+Teaching staff information is available
+in the Mandatory Public Disclosure section.
+
 </p>
 
 <a class="btn" href="#teacher-details">
+
 View Teacher Details
+
 </a>
 
 </div>
+
 </section>
 
 
 <!-- STUDENT CORNER -->
 
 <section id="students">
+
 <div class="container">
 
 <h2>Student Corner</h2>
@@ -595,63 +1025,99 @@ View Teacher Details
 <div class="grid">
 
 <div class="card">
+
 <h3>Achievements & Awards</h3>
-<p>School achievements and awards.</p>
+
+<p>
+
+School achievements and awards.
+
+</p>
+
 </div>
 
 <div class="card">
+
 <h3>Latest News & Circulars</h3>
-<p>School notices and circulars.</p>
+
+<p>
+
+School notices and circulars.
+
+</p>
+
 </div>
 
 <div class="card">
+
 <h3>Student Resources</h3>
-<p>Timetables and learning resources.</p>
+
+<p>
+
+Timetables and learning resources.
+
+</p>
+
 </div>
 
 </div>
+
 </div>
+
 </section>
 
 
-<!-- AUTOMATIC PHOTO GALLERY -->
+<!-- AUTOMATIC GALLERY: A1 TO A40 -->
 
 <section id="gallery">
+
 <div class="container">
 
 <h2>School Photo Gallery</h2>
 
 <p>
-Explore photographs of our school, activities
-and events.
+
+Explore photographs of our school,
+activities and events.
+
 </p>
 
-<div class="gallery" id="photoGallery"></div>
+<div class="gallery" id="photoGallery">
+
+</div>
 
 <div style="text-align:center;margin-top:25px">
 
-<button class="btn gold"
+<button
+class="btn gold"
 id="showMore"
 onclick="showAllPhotos()">
+
 Show All Photos
+
 </button>
 
-<button class="btn"
+<button
+class="btn"
 id="showLess"
 onclick="showLessPhotos()"
 style="display:none">
+
 Show Fewer Photos
+
 </button>
 
 </div>
 
 </div>
+
 </section>
 
 
 <!-- ADMISSION -->
 
 <section id="admission">
+
 <div class="container">
 
 <h2>Admissions</h2>
@@ -663,20 +1129,28 @@ Show Fewer Photos
 <h3>Admission Enquiry</h3>
 
 <p>
-Please contact the school office for current
-admission information and eligibility.
+
+Please contact the school office
+for current admission information
+and eligibility.
+
 </p>
 
 <p>
+
 Phone: 8756123013
+
 </p>
 
 <a class="btn gold"
 href="tel:8756123013">
+
 Call School
+
 </a>
 
 </div>
+
 
 <div class="card">
 
@@ -685,26 +1159,50 @@ Call School
 <form id="admissionForm">
 
 <label>Parent / Guardian Name</label>
-<input type="text" id="parentName" required>
+
+<input
+type="text"
+id="parentName"
+required>
 
 <label>Phone Number</label>
-<input type="tel" id="phoneNumber" required>
+
+<input
+type="tel"
+id="phoneNumber"
+required>
 
 <label>Class Interested In</label>
-<input type="text" id="studentClass" required>
+
+<input
+type="text"
+id="studentClass"
+required>
 
 <label>Message</label>
-<textarea id="message" rows="4"></textarea>
 
-<button type="submit" class="btn gold">
+<textarea
+id="message"
+rows="4"></textarea>
+
+<button
+type="submit"
+class="btn gold">
+
 Prepare Email Enquiry
+
 </button>
 
 <p>
+
 <small>
+
 This opens your email application.
-Please send the email to submit your enquiry.
+Please send the email to submit
+your enquiry.
+
 </small>
+
 </p>
 
 </form>
@@ -712,7 +1210,9 @@ Please send the email to submit your enquiry.
 </div>
 
 </div>
+
 </div>
+
 </section>
 
 
@@ -722,20 +1222,32 @@ Please send the email to submit your enquiry.
 
 <div class="container">
 
-<h1>MANDATORY PUBLIC DISCLOSURE</h1>
+<h1>
 
-<h3>SHREE RAM DULAR MODEL SCHOOL</h3>
+MANDATORY PUBLIC DISCLOSURE
+
+</h1>
+
+<h3>
+
+SHREE RAM DULAR MODEL SCHOOL
+
+</h3>
 
 <p>
+
 Khanja Halt Road, Bantariya, Phoolpur,
 Azamgarh, Uttar Pradesh - 223222
+
 </p>
 
 
 <!-- A. GENERAL INFORMATION -->
 
 <h2 class="disclosure-heading">
+
 A. GENERAL INFORMATION
+
 </h2>
 
 <div class="table-responsive">
@@ -743,114 +1255,196 @@ A. GENERAL INFORMATION
 <table>
 
 <tr>
+
 <th>S.No.</th>
+
 <th>Information</th>
+
 <th>Details</th>
+
 </tr>
 
 <tr>
+
 <td>1</td>
+
 <td>Name of the School</td>
-<td>SHREE RAM DULAR MODEL SCHOOL</td>
-</tr>
 
-<tr>
-<td>2</td>
-<td>Affiliation Number</td>
-<td>Not provided</td>
-</tr>
-
-<tr>
-<td>3</td>
-<td>School Code</td>
-<td>Not provided</td>
-</tr>
-
-<tr>
-<td>4</td>
-<td>Complete Address</td>
 <td>
+
+SHREE RAM DULAR MODEL SCHOOL
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>Affiliation Number</td>
+
+<td>Not provided</td>
+
+</tr>
+
+<tr>
+
+<td>3</td>
+
+<td>School Code</td>
+
+<td>Not provided</td>
+
+</tr>
+
+<tr>
+
+<td>4</td>
+
+<td>Complete Address</td>
+
+<td>
+
 Khanja Halt Road, Bantariya,
 Phoolpur, Azamgarh,
 Uttar Pradesh - 223222
+
 </td>
+
 </tr>
 
 <tr>
+
 <td>5</td>
+
 <td>Principal Name</td>
-<td>Mrs. PRATIMA YADAV</td>
+
+<td>
+
+Mrs. PRATIMA YADAV
+
+</td>
+
 </tr>
 
 <tr>
+
 <td>6</td>
+
 <td>Principal Qualification</td>
+
 <td>M.A., B.Ed.</td>
+
 </tr>
 
 <tr>
+
 <td>7</td>
+
 <td>School Email ID</td>
+
 <td>
+
 <a href="mailto:Surendraprasad13046@gmail.com">
+
 Surendraprasad13046@gmail.com
+
 </a>
+
 </td>
+
 </tr>
 
 <tr>
+
 <td>8</td>
+
 <td>Contact Details</td>
+
 <td>
-<a href="tel:8756123013">8756123013</a>
+
+<a href="tel:8756123013">
+
+8756123013
+
+</a>
+
 </td>
+
 </tr>
 
 </table>
+
 </div>
 
 
 <!-- B. DOCUMENTS -->
 
 <h2 class="disclosure-heading">
+
 B. DOCUMENTS AND INFORMATION
+
 </h2>
 
 <div class="grid">
 
+
 <div class="card">
 
-<h3>B1. Affiliation / Upgradation Letter</h3>
+<h3>
+
+B1. Affiliation / Upgradation Letter
+
+</h3>
 
 <p>
+
 Affiliation letter and recent extension,
 if applicable.
+
 </p>
 
-<small>Document link not provided</small>
+<small>
+
+Document link not provided
+
+</small>
 
 </div>
 
 
 <div class="card">
 
-<h3>B2. Society / Trust Registration Certificate</h3>
+<h3>
+
+B2. Society / Trust Registration Certificate
+
+</h3>
 
 <p>
+
 Registration and renewal certificate.
+
 </p>
 
-<a class="btn"
+<a
+class="btn"
 target="_blank"
 rel="noopener"
 href="https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%202%20COPIES%20OF%20SOCIETIES.pdf">
+
 View PDF
+
 </a>
 
-<a class="btn gold"
+<a
+class="btn gold"
 download
 href="https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%202%20COPIES%20OF%20SOCIETIES.pdf">
+
 Download PDF
+
 </a>
 
 </div>
@@ -858,37 +1452,60 @@ Download PDF
 
 <div class="card">
 
-<h3>B3. No Objection Certificate (NOC)</h3>
+<h3>
+
+B3. No Objection Certificate (NOC)
+
+</h3>
 
 <p>
-State Government / UT NOC, if applicable.
-</p>
 
-<small>Document link not provided</small>
-
-</div>
-
-
-<div class="card">
-
-<h3>B4. Recognition Certificate</h3>
-
-<p>
-Recognition under RTE Act, 2009 and renewal,
+State Government / UT NOC,
 if applicable.
+
 </p>
 
-<a class="btn"
+<small>
+
+Document link not provided
+
+</small>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+
+B4. Recognition Certificate
+
+</h3>
+
+<p>
+
+Recognition under RTE Act, 2009
+and renewal, if applicable.
+
+</p>
+
+<a
+class="btn"
 target="_blank"
 rel="noopener"
 href="https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%204%20COPIES%20OF%20RECOGNITION%20CERTIFICATE2.pdf">
+
 View PDF
+
 </a>
 
-<a class="btn gold"
+<a
+class="btn gold"
 download
 href="https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%204%20COPIES%20OF%20RECOGNITION%20CERTIFICATE2.pdf">
+
 Download PDF
+
 </a>
 
 </div>
@@ -896,46 +1513,82 @@ Download PDF
 
 <div class="card">
 
-<h3>B5. Building Safety Certificate</h3>
+<h3>
 
-<p>Valid building safety certificate.</p>
+B5. Building Safety Certificate
 
-<small>Document link not provided</small>
-
-</div>
-
-
-<div class="card">
-
-<h3>B6. Fire Safety Certificate</h3>
-
-<p>Valid fire safety certificate.</p>
-
-<small>Document link not provided</small>
-
-</div>
-
-
-<div class="card">
-
-<h3>B7. DEO Certificate / Self Certification</h3>
+</h3>
 
 <p>
-Self certification submitted for affiliation
-or extension.
+
+Valid building safety certificate.
+
 </p>
 
-<a class="btn"
+<small>
+
+Document link not provided
+
+</small>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+
+B6. Fire Safety Certificate
+
+</h3>
+
+<p>
+
+Valid fire safety certificate.
+
+</p>
+
+<small>
+
+Document link not provided
+
+</small>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+
+B7. DEO Certificate / Self Certification
+
+</h3>
+
+<p>
+
+Self certification submitted for
+affiliation or extension.
+
+</p>
+
+<a
+class="btn"
 target="_blank"
 rel="noopener"
 href="https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%207%20COPY%20OF%20THE%20SELF%20CERTIFICATION.pdf">
+
 View PDF
+
 </a>
 
-<a class="btn gold"
+<a
+class="btn gold"
 download
 href="https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%207%20COPY%20OF%20THE%20SELF%20CERTIFICATION.pdf">
+
 Download PDF
+
 </a>
 
 </div>
@@ -943,64 +1596,106 @@ Download PDF
 
 <div class="card">
 
-<h3>B8. Water, Health and Sanitation Certificates</h3>
+<h3>
+
+B8. Water, Health and Sanitation Certificates
+
+</h3>
 
 <p>
-Valid water, health and sanitation certificates.
+
+Valid water, health and sanitation
+certificates.
+
 </p>
 
-<small>Document link not provided</small>
+<small>
+
+Document link not provided
+
+</small>
 
 </div>
 
 </div>
 
 <p>
-Note: The school must confirm document authenticity,
-applicability and current validity.
+
+Note: The school must confirm document
+authenticity, applicability and current
+validity.
+
 </p>
 
 
 <!-- C. RESULTS AND ACADEMICS -->
 
 <h2 class="disclosure-heading">
+
 C. RESULTS AND ACADEMICS
+
 </h2>
 
 <div class="grid">
 
 <div class="card">
+
 <h3>C1. Fee Structure</h3>
+
 <p>School fee structure.</p>
+
 <small>Document link not provided</small>
+
 </div>
 
 <div class="card">
+
 <h3>C2. Annual Academic Calendar</h3>
+
 <p>Annual academic calendar.</p>
+
 <small>Document link not provided</small>
+
 </div>
 
 <div class="card">
+
 <h3>C3. School Management Committee</h3>
+
 <p>List of SMC members.</p>
+
 <small>Document link not provided</small>
+
 </div>
 
 <div class="card">
+
 <h3>C4. PTA Members</h3>
+
 <p>Parents Teachers Association members.</p>
+
 <small>Document link not provided</small>
+
 </div>
 
 <div class="card">
+
 <h3>C5. Last Three-Year Board Results</h3>
-<p>Board examination results as applicable.</p>
+
+<p>
+
+Board examination results as applicable.
+
+</p>
+
 <small>Document link not provided</small>
-</div>
 
 </div>
 
+</div>
+
+
+<!-- CLASS X RESULT -->
 
 <h3>RESULT CLASS X</h3>
 
@@ -1009,18 +1704,29 @@ C. RESULTS AND ACADEMICS
 <table>
 
 <tr>
+
 <th>S.No.</th>
+
 <th>Year</th>
+
 <th>Registered Students</th>
+
 <th>Students Passed</th>
+
 <th>Pass Percentage</th>
+
 <th>Remarks</th>
+
 </tr>
 
 <tr>
+
 <td colspan="6">
+
 Information not provided.
+
 </td>
+
 </tr>
 
 </table>
@@ -1028,25 +1734,42 @@ Information not provided.
 </div>
 
 
-<h3>RESULT CLASS XII (IF APPLICABLE)</h3>
+<!-- CLASS XII RESULT -->
+
+<h3>
+
+RESULT CLASS XII (IF APPLICABLE)
+
+</h3>
 
 <div class="table-responsive">
 
 <table>
 
 <tr>
+
 <th>S.No.</th>
+
 <th>Year</th>
+
 <th>Registered Students</th>
+
 <th>Students Passed</th>
+
 <th>Pass Percentage</th>
+
 <th>Remarks</th>
+
 </tr>
 
 <tr>
+
 <td colspan="6">
+
 Information not provided.
+
 </td>
+
 </tr>
 
 </table>
@@ -1054,10 +1777,12 @@ Information not provided.
 </div>
 
 
-<!-- D. STAFF -->
+<!-- D. TEACHING STAFF -->
 
 <h2 class="disclosure-heading">
+
 D. TEACHING STAFF
+
 </h2>
 
 <div class="table-responsive">
@@ -1065,57 +1790,93 @@ D. TEACHING STAFF
 <table>
 
 <tr>
+
 <th>S.No.</th>
+
 <th>Information</th>
+
 <th>Details</th>
+
 </tr>
 
 <tr>
+
 <td>1</td>
+
 <td>Principal</td>
+
 <td>Mrs. PRATIMA YADAV</td>
+
 </tr>
 
 <tr>
+
 <td>2</td>
+
 <td>Total Number of Teachers</td>
+
 <td>24</td>
+
 </tr>
 
 <tr>
+
 <td>3</td>
+
 <td>PGT</td>
+
 <td>0</td>
+
 </tr>
 
 <tr>
+
 <td>4</td>
+
 <td>TGT</td>
+
 <td>6</td>
+
 </tr>
 
 <tr>
+
 <td>5</td>
+
 <td>PRT</td>
+
 <td>8</td>
+
 </tr>
 
 <tr>
+
 <td>6</td>
+
 <td>Teacher Section Ratio</td>
+
 <td>1:1.5</td>
+
 </tr>
 
 <tr>
+
 <td>7</td>
+
 <td>Special Educator</td>
+
 <td>1</td>
+
 </tr>
 
 <tr>
+
 <td>8</td>
+
 <td>Counsellor and Wellness Teacher</td>
+
 <td>1</td>
+
 </tr>
 
 </table>
@@ -1126,7 +1887,9 @@ D. TEACHING STAFF
 <!-- E. INFRASTRUCTURE -->
 
 <h2 class="disclosure-heading">
+
 E. SCHOOL INFRASTRUCTURE
+
 </h2>
 
 <div class="table-responsive">
@@ -1134,51 +1897,91 @@ E. SCHOOL INFRASTRUCTURE
 <table>
 
 <tr>
+
 <th>S.No.</th>
+
 <th>Information</th>
+
 <th>Details</th>
+
 </tr>
 
 <tr>
+
 <td>1</td>
+
 <td>Total Campus Area (sq. m.)</td>
+
 <td>6010</td>
+
 </tr>
 
 <tr>
+
 <td>2</td>
-<td>Number and Size of Classrooms (sq. m.)</td>
+
+<td>
+
+Number and Size of Classrooms (sq. m.)
+
+</td>
+
 <td>14 &amp; 47</td>
+
 </tr>
 
 <tr>
+
 <td>3</td>
-<td>Number and Size of Laboratories (sq. m.)</td>
+
+<td>
+
+Number and Size of Laboratories (sq. m.)
+
+</td>
+
 <td>6 &amp; 56</td>
+
 </tr>
 
 <tr>
+
 <td>4</td>
+
 <td>Internet Facility</td>
+
 <td>YES</td>
+
 </tr>
 
 <tr>
+
 <td>5</td>
+
 <td>Number of Girls' Toilets</td>
+
 <td>4</td>
+
 </tr>
 
 <tr>
+
 <td>6</td>
+
 <td>Number of Boys' Toilets</td>
+
 <td>4</td>
+
 </tr>
 
 <tr>
+
 <td>7</td>
+
 <td>School Inspection Video Link</td>
+
 <td>Not provided</td>
+
 </tr>
 
 </table>
@@ -1188,7 +1991,8 @@ E. SCHOOL INFRASTRUCTURE
 
 <!-- F. TEACHER DETAILS -->
 
-<h2 class="disclosure-heading"
+<h2
+class="disclosure-heading"
 id="teacher-details">
 
 F. TEACHER DETAILS
@@ -1200,17 +2004,27 @@ F. TEACHER DETAILS
 <table>
 
 <tr>
+
 <th>S.No.</th>
+
 <th>Teacher Name</th>
+
 <th>Designation</th>
+
 <th>Qualification</th>
+
 </tr>
 
 <tr>
+
 <td>1</td>
+
 <td>PRATIMA YADAV</td>
+
 <td>PRINCIPAL</td>
+
 <td>M.A., B.Ed.</td>
+
 </tr>
 
 </table>
@@ -1218,33 +2032,41 @@ F. TEACHER DETAILS
 </div>
 
 <a class="btn" href="#home">
+
 Back to Homepage
+
 </a>
 
 </div>
+
 </section>
 
 
 <!-- CONTACT -->
 
 <section id="contact">
+
 <div class="container">
 
 <h2>Contact Us</h2>
 
 <div class="grid">
 
+
 <div class="card">
 
 <h3>School Address</h3>
 
 <p>
+
 Khanja Halt Road, Bantariya,
 Phoolpur, Azamgarh,
 Uttar Pradesh - 223222
+
 </p>
 
-<a class="btn gold"
+<a
+class="btn gold"
 target="_blank"
 rel="noopener"
 href="https://www.google.com/maps/search/?api=1&query=Khanja+Halt+Road+Bantariya+Phoolpur+Azamgarh+Uttar+Pradesh+223222">
@@ -1260,11 +2082,18 @@ Open Google Maps
 
 <h3>Call Us</h3>
 
-<p>8756123013</p>
+<p>
 
-<a class="btn"
+8756123013
+
+</p>
+
+<a
+class="btn"
 href="tel:8756123013">
+
 Call Now
+
 </a>
 
 </div>
@@ -1275,10 +2104,13 @@ Call Now
 <h3>Email Us</h3>
 
 <p>
+
 Surendraprasad13046@gmail.com
+
 </p>
 
-<a class="btn"
+<a
+class="btn"
 href="mailto:Surendraprasad13046@gmail.com">
 
 Send Email
@@ -1288,7 +2120,9 @@ Send Email
 </div>
 
 </div>
+
 </div>
+
 </section>
 
 </main>
@@ -1300,37 +2134,70 @@ Send Email
 
 <div class="container">
 
+<img
+src="school-logo.jpeg"
+alt="School Logo"
+style="width:90px;height:90px;object-fit:contain;border-radius:50%;background:white;padding:5px;">
+
 <h2 style="color:white">
+
 SHREE RAM DULAR MODEL SCHOOL
+
 </h2>
 
 <p>
+
 Khanja Halt Road, Bantariya,
 Phoolpur, Azamgarh,
 Uttar Pradesh - 223222
+
 </p>
 
 <p>
+
 Phone: 8756123013
+
 </p>
 
 <p>
+
 Email: Surendraprasad13046@gmail.com
+
 </p>
 
 <p>
 
-<a href="#home">Home</a> |
+<a href="#home">Home</a>
 
-<a href="#about">About</a> |
+|
 
-<a href="#admission">Admission</a> |
+<a href="#about">About</a>
 
-<a href="#gallery">Gallery</a> |
+|
+
+<a href="#chairman">Chairman</a>
+
+|
+
+<a href="#principal">Principal</a>
+
+|
+
+<a href="#admission">Admission</a>
+
+|
+
+<a href="#gallery">Gallery</a>
+
+|
 
 <a href="#disclosure">
+
 Mandatory Public Disclosure
-</a> |
+
+</a>
+
+|
 
 <a href="#contact">Contact</a>
 
@@ -1339,9 +2206,13 @@ Mandatory Public Disclosure
 <hr>
 
 <p>
+
 © <span id="year"></span>
+
 Shree Ram Dular Model School.
+
 All Rights Reserved.
+
 </p>
 
 </div>
@@ -1349,9 +2220,10 @@ All Rights Reserved.
 </footer>
 
 
-<!-- WHATSAPP BUTTON -->
+<!-- FLOATING WHATSAPP BUTTON -->
 
-<a class="whatsapp"
+<a
+class="whatsapp"
 target="_blank"
 rel="noopener"
 href="https://wa.me/918756123013">
@@ -1361,13 +2233,16 @@ WhatsApp
 </a>
 
 
-<!-- FULL SCREEN IMAGE VIEWER -->
+<!-- FULL SCREEN PHOTO VIEWER -->
 
 <div id="imageViewer">
 
-<img id="fullImage" alt="School photograph">
+<img
+id="fullImage"
+alt="School photograph">
 
-<button class="btn gold"
+<button
+class="btn gold"
 onclick="closeImage()">
 
 Close ×
@@ -1377,24 +2252,15 @@ Close ×
 </div>
 
 
+<!-- COMPLETE JAVASCRIPT -->
+
 <script>
 
 /*
-==================================
-SCHOOL WEBSITE JAVASCRIPT
-==================================
-*/
+======================================
+AUTOMATIC PHOTO GALLERY
 
-
-/*
-==================================
-AUTOMATIC PHOTO GALLERY SETTINGS
-==================================
-
-All 40 images must be uploaded in
-the same GitHub folder as index.html.
-
-Image names:
+Total gallery photographs: 40
 
 a1.jpeg
 a2.jpeg
@@ -1402,9 +2268,20 @@ a3.jpeg
 ...
 a40.jpeg
 
-No need to add 40 image tags manually.
+Additional four photographs:
 
+school-logo.jpeg
+campus.jpeg
+chairman.jpeg
+principal.jpeg
+
+Total photographs: 44
+
+All photographs should be placed
+in the same folder as index.html.
+======================================
 */
+
 
 const totalImages = 40;
 
@@ -1417,6 +2294,11 @@ let galleryExpanded = false;
 const gallery =
 document.getElementById("photoGallery");
 
+
+/*
+LOAD ALL SCHOOL PHOTOGRAPHS
+AUTOMATICALLY
+*/
 
 function loadGallery(showAll = false){
 
@@ -1448,8 +2330,7 @@ caption.textContent =
 
 
 /*
-Hide photographs which are not
-initially visible.
+Show only six photographs initially.
 */
 
 if(!showAll && i > initiallyVisible){
@@ -1460,8 +2341,7 @@ figure.style.display = "none";
 
 
 /*
-If any image is missing, hide it
-instead of showing a broken image.
+Automatically hide missing photographs.
 */
 
 img.onerror = function(){
@@ -1472,7 +2352,7 @@ figure.style.display = "none";
 
 
 /*
-Click photograph to open full screen.
+Click photograph for full-screen view.
 */
 
 img.onclick = function(){
@@ -1509,7 +2389,7 @@ gallery.appendChild(figure);
 
 
 /*
-SHOW ALL 40 PHOTOS
+SHOW ALL 40 PHOTOGRAPHS
 */
 
 function showAllPhotos(){
@@ -1528,7 +2408,7 @@ document.getElementById("showLess")
 
 
 /*
-SHOW FIRST 6 PHOTOS
+SHOW FIRST SIX PHOTOGRAPHS
 */
 
 function showLessPhotos(){
@@ -1612,9 +2492,9 @@ closeImage();
 
 
 /*
-==================================
+======================================
 ADMISSION ENQUIRY FORM
-==================================
+======================================
 */
 
 document.getElementById("admissionForm")
@@ -1635,7 +2515,9 @@ const message =
 document.getElementById("message").value;
 
 const subject =
-encodeURIComponent("School Admission Enquiry");
+encodeURIComponent(
+"School Admission Enquiry"
+);
 
 const body =
 encodeURIComponent(
@@ -1662,9 +2544,9 @@ window.location.href =
 
 
 /*
-==================================
+======================================
 AUTOMATIC COPYRIGHT YEAR
-==================================
+======================================
 */
 
 document.getElementById("year")
@@ -1672,9 +2554,9 @@ document.getElementById("year")
 
 
 /*
-==================================
-INITIALIZE WEBSITE GALLERY
-==================================
+======================================
+INITIALIZE PHOTO GALLERY
+======================================
 */
 
 loadGallery(false);
@@ -1682,4 +2564,5 @@ loadGallery(false);
 </script>
 
 </body>
+
 </html>
