@@ -1,577 +1,2854 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Sri Ram Dular Model School — Khanjhanpur, Azamgarh</title>
+<meta charset="utf-8">
 
-<meta name="description" content="Sri Ram Dular Model School, Khanjhanpur, Azamgarh — a co-educational school nurturing academics, character and confidence from Nursery to Class 12.">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
 
-<link rel="stylesheet" href="css/style.css">
+<meta name="description"
+content="Shree Ram Dular Model School, Phoolpur, Azamgarh. School information, admissions and public disclosure.">
+
+<title>
+Shree Ram Dular Model School | Azamgarh
+</title>
+
+<style>
+
+/* ======================================
+   SCHOOL WEBSITE COLOURS
+   ====================================== */
+
+:root {
+    --navy: #142747;
+    --navy2: #213b60;
+    --gold: #e5a52b;
+    --maroon: #92323d;
+    --bg: #f5f7fb;
+    --ink: #26354b;
+    --muted: #596579;
+    --white: #ffffff;
+    --line: #dce3ec;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.65 Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: white;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.wrap {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+/* TOP CONTACT BAR */
+
+.top {
+    background: var(--navy);
+    color: white;
+    padding: 9px 0;
+    font-size: 13px;
+}
+
+.top .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.top a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 82px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.brand strong {
+    display: block;
+    color: var(--navy);
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.brand small {
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    padding: 11px 17px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn.gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn.red {
+    background: var(--maroon);
+}
+
+.btn.outline {
+    background: transparent;
+    border: 1px solid currentColor;
+}
+
+.btn:hover {
+    filter: brightness(.92);
+}
+
+/* NAVIGATION */
+
+.nav {
+    background: var(--navy);
+    color: white;
+}
+
+.nav .wrap {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    padding: 11px 13px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover,
+.nav a:focus {
+    background: var(--navy2);
+    color: #ffd578;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* MAIN BANNER */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #142747,
+        #29466c
+    );
+    color: white;
+}
+
+.hero .wrap {
+    min-height: 510px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 32px;
+    padding: 60px 0;
+}
+
+.tag {
+    display: inline-block;
+    background: #f6ca68;
+    color: var(--navy);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.hero p {
+    max-width: 580px;
+    color: #e5eaf1;
+}
+
+.hero-photo {
+    height: 380px;
+    border: 1px solid #ffffff40;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffffff12;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 16px;
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fallback {
+    color: #d8e1ed;
+    font-size: 14px;
+}
+
+/* HOMEPAGE SECTIONS */
+
+.section {
+    padding: 65px 0;
+}
+
+.section.alt {
+    background: var(--bg);
+}
+
+.section-title {
+    color: var(--navy);
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+    margin: 10px 0 16px;
+}
+
+.eyebrow {
+    color: var(--maroon);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.intro {
+    max-width: 750px;
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 5px 18px #1427470a;
+}
+
+.card h3 {
+    color: var(--navy);
+    margin: 0 0 10px;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+}
+
+/* PRINCIPAL */
+
+.principal img {
+    width: 100%;
+    max-width: 340px;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.principal blockquote {
+    margin: 0;
+    font-size: 20px;
+    color: var(--navy);
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery figure {
+    margin: 0;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.gallery img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.gallery figcaption {
+    padding: 10px 15px;
+}
+
+/* CONTACT AND ENQUIRY FORM */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.field {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 13px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #b9c4d2;
+    border-radius: 6px;
+    background: white;
+    color: var(--ink);
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--navy);
+    color: white;
+    padding: 45px 0 20px;
+}
+
+.footer .grid {
+    grid-template-columns: 2fr 1fr 1fr;
+}
+
+.footer a {
+    display: block;
+    margin: 5px 0;
+}
+
+.footer small {
+    color: #cbd4e1;
+}
+
+/* ======================================
+   MANDATORY PUBLIC DISCLOSURE
+   ====================================== */
+
+.disclosure {
+    background: var(--bg);
+    padding: 70px 0;
+}
+
+.disclosure-head {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.disclosure-head h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    color: var(--navy);
+    margin: 16px 0 8px;
+}
+
+.disclosure-head p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.sub {
+    color: var(--navy);
+    font-size: 24px;
+    border-left: 5px solid var(--maroon);
+    padding-left: 14px;
+    margin: 38px 0 22px;
+}
+
+/* DISCLOSURE TABLES */
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 4px 15px #1427470d;
+    margin: 0 0 28px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #f7f9fc;
+}
+
+tbody tr:hover {
+    background: #fff8e7;
+}
+
+/* PDF DOCUMENT CARDS */
+
+.doc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.doc {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    border-top: 5px solid var(--gold);
+    box-shadow: 0 5px 18px #14274712;
+    transition: transform .2s;
+}
+
+.doc:hover {
+    transform: translateY(-4px);
+}
+
+.pdf {
+    align-self: flex-start;
+    background: #fce8e8;
+    color: #b42318;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.doc h3 {
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--navy);
+    margin: 18px 0 10px;
+}
+
+.doc p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 20px;
+    flex: 1;
+}
+
+.doc-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.doc-actions a {
+    padding: 9px 13px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.doc-actions a.download {
+    background: var(--maroon);
+}
+
+.doc-actions a:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.pending {
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.note {
+    padding: 18px;
+    background: #fff7df;
+    border-left: 4px solid var(--gold);
+    margin: 26px 0;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+/* MOBILE AND TABLET */
+
+@media(max-width: 850px) {
+
+    .header-row {
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: var(--navy);
+        color: white;
+        border: 0;
+        padding: 8px 13px;
+        border-radius: 5px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .nav.open {
+        display: block;
+    }
+
+    .nav .wrap {
+        display: grid;
+    }
+
+    .hero .wrap,
+    .two,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid,
+    .doc-grid,
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-photo {
+        height: 300px;
+    }
+
+    .header .actions {
+        display: none;
+    }
+
+}
+
+@media(max-width: 550px) {
+
+    .grid,
+    .doc-grid,
+    .gallery,
+    .footer .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section,
+    .disclosure {
+        padding: 45px 0;
+    }
+
+    .brand strong {
+        font-size: 15px;
+    }
+
+    .brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .hero .wrap {
+        padding: 40px 0;
+    }
+
+    .hero-photo {
+        height: 240px;
+    }
+
+    .sub {
+        font-size: 21px;
+    }
+
+    th, td {
+        min-width: 100px;
+    }
+
+}
+
+/* PRINT */
+
+@media print {
+
+    .top,
+    .header,
+    .nav,
+    .hero,
+    .section,
+    .footer,
+    .back {
+        display: none !important;
+    }
+
+    .disclosure {
+        padding: 0;
+    }
+
+    .table-wrap {
+        box-shadow: none;
+    }
+
+    .doc {
+        break-inside: avoid;
+    }
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-<a href="#main" class="skip-link">Skip to content</a>
+<!-- ======================================
+     TOP CONTACT BAR
+     ====================================== -->
 
-<!-- TOP BAR -->
-<div class="topbar">
-  <div class="wrap">
+<div class="top">
 
-    <div class="tb-items">
-      <span class="tb-item">📍 Khanjhanpur, Azamgarh, Uttar Pradesh</span>
+<div class="wrap">
 
-      <span class="tb-item">
-        📞 <a href="tel:+917830672861">+91 7830672861</a>
-      </span>
+<span id="topAddress"></span>
 
-      <span class="tb-item">
-        ✉️ <a href="mailto:ms.spyadav@rediffmail.com">ms.spyadav@rediffmail.com</a>
-      </span>
-    </div>
+<span>
 
-    <div class="tb-items">
-      <a href="admissions.html">Admissions 2026–27 Open</a>
-    </div>
+<a id="topPhone"></a>
 
-  </div>
+&nbsp; · &nbsp;
+
+<a id="topEmail"></a>
+
+</span>
+
+</div>
+
 </div>
 
 
-<!-- HEADER / NAVIGATION -->
-<header class="site-header">
+<!-- ======================================
+     HEADER
+     ====================================== -->
 
-  <div class="wrap nav-row">
+<header class="header">
 
-    <a href="index.html" class="brand">
+<div class="wrap header-row">
 
-      <div class="emblem">
-        <span>
-          <img src="school-logo.jpeg"
-               alt="Sri Ram Dular Model School Logo"
-               style="width:100px;height:auto;">
-        </span>
-      </div>
+<a class="brand" href="#home">
 
-      <div class="brand-text">
-        <div class="school-name">Sri Ram Dular Model School</div>
-        <div class="school-sub">
-          Khanjhanpur · Azamgarh, Uttar Pradesh
-        </div>
-      </div>
+<img src="school-logo.jpeg"
+alt="School logo"
+onerror="this.hidden=true">
 
-    </a>
+<span>
 
-    <button class="nav-toggle"
-            aria-label="Toggle menu"
-            aria-expanded="false">
-      ☰
-    </button>
+<strong id="brandName"></strong>
 
-    <nav class="main-nav">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="academics.html">Academics</a></li>
-        <li><a href="admissions.html">Admissions</a></li>
-        <li><a href="facilities.html">Facilities</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li></li> <a href="Mandatory-Public-Disclosure.html">
-    Mandatory Public Disclosure
-</a></li>
-        <li><a href="contact.html">Contact</a></li>
-       
-      </ul>
-    </nav>
+<small id="affiliationLabel"></small>
 
-  </div>
+</span>
+
+</a>
+
+
+<button class="menu-toggle"
+id="menuToggle"
+aria-expanded="false"
+aria-controls="mainNav">
+
+☰ Menu
+
+</button>
+
+
+<div class="actions">
+
+<a class="btn gold" href="#admissions">
+
+Admissions
+
+</a>
+
+<a class="btn red"
+href="#mandatory-disclosure">
+
+Mandatory Public Disclosure
+
+</a>
+
+</div>
+
+</div>
+
 </header>
 
 
-<!-- NOTICE STRIP -->
-<div class="notice-strip">
-  <div class="wrap">
+<!-- ======================================
+     MAIN NAVIGATION
+     ====================================== -->
 
-    <span class="notice-tag">Notice</span>
+<nav class="nav"
+id="mainNav"
+aria-label="Main navigation">
 
-    <span>
-      Admissions for session 2026–27 are now open for Nursery to Class 9
-      &nbsp;•&nbsp;
-      Annual Sports Day on 12 December
-      &nbsp;•&nbsp;
-      Parent-Teacher Meeting every first Saturday
-    </span>
+<div class="wrap">
 
-  </div>
+<a href="#home">Home</a>
+
+<a href="#about">About Us</a>
+
+<a href="#academics">Academics</a>
+
+<a href="#admissions">Admissions</a>
+
+<a href="#infrastructure">Infrastructure</a>
+
+<a href="#faculty">Faculty</a>
+
+<a href="#student">Student Corner</a>
+
+<a href="#gallery">Gallery</a>
+
+<a href="#mandatory-disclosure">
+Mandatory Public Disclosure
+</a>
+
+<a href="#contact">Contact Us</a>
+
+</div>
+
+</nav>
+
+
+<main id="home">
+
+<!-- ======================================
+     1. MAIN SCHOOL BANNER
+     ====================================== -->
+
+<section class="hero">
+
+<div class="wrap">
+
+<div>
+
+<span class="tag">
+WELCOME TO OUR SCHOOL
+</span>
+
+<h1 id="heroTitle"></h1>
+
+<p id="heroText"></p>
+
+<div class="actions">
+
+<a class="btn gold"
+href="#admissions">
+
+Admission enquiry
+
+</a>
+
+<a class="btn outline"
+href="#mandatory-disclosure">
+
+View public disclosure
+
+</a>
+
+</div>
+
 </div>
 
 
-<main id="main">
+<div class="hero-photo">
 
-  <!-- HERO SECTION -->
-  <section class="hero">
+<img id="heroImage"
+src="school-photo.jpg"
+alt="School campus"
+onerror="this.hidden=true;document.getElementById('heroFallback').hidden=false">
 
-    <div class="wrap">
+<span class="fallback"
+id="heroFallback"
+hidden>
 
-      <div>
+School photograph — add school-photo.jpg
 
-        <div class="hero-eyebrow">
-          WELCOME TO SRI RAM DULAR MODEL SCHOOL
-        </div>
+</span>
 
-        <h1>
-          Where every child learns to think, question and lead.
-        </h1>
+</div>
 
-        <p class="lead">
-          A co-educational school in Khanjhanpur, Azamgarh,
-          built on strong academics, discipline and care —
-          guiding students from Nursery through Class 12
-          with teachers who know every child by name.
-        </p>
+</div>
 
-        <div class="hero-cta">
+</section>
 
-          <a href="admissions.html" class="btn btn-gold">
-            Apply for Admission
-          </a>
 
-          <a href="about.html" class="btn btn-outline">
-            Learn About Us
-          </a>
+<!-- ======================================
+     2. PRINCIPAL'S MESSAGE
+     ====================================== -->
 
-        </div>
+<section class="section" id="principal">
 
-      </div>
+<div class="wrap two">
 
+<div class="principal">
 
-      <!-- SCHOOL INFORMATION -->
-      <div class="hero-panel">
+<img src="principal.jpeg"
+alt="School principal"
+onerror="this.hidden=true">
 
-        <h3>SCHOOL AT A GLANCE</h3>
+</div>
 
-        <div class="hero-fact">
-          <span>Classes offered</span>
-          <b>Nursery – XII</b>
-        </div>
+<div>
 
-        <div class="hero-fact">
-          <span>Medium of instruction</span>
-          <b>Hindi &amp; English</b>
-        </div>
+<span class="eyebrow">
+From the principal's desk
+</span>
 
-        <div class="hero-fact">
-          <span>Board</span>
-          <b>Uttar Pradesh Board</b>
-        </div>
+<h2 class="section-title">
+Principal's message
+</h2>
 
-        <div class="hero-fact">
-          <span>Gender</span>
-          <b>Co-educational</b>
-        </div>
+<blockquote id="principalMessage">
+</blockquote>
 
-        <div class="hero-fact">
-          <span>Location</span>
-          <b>Khanjhanpur, Azamgarh</b>
-        </div>
+<p>
 
-      </div>
+<strong id="principalName"></strong>
 
-    </div>
-  </section>
+<br>
 
+<span id="principalQualification"></span>
 
+</p>
 
-  <!-- WHY CHOOSE US -->
-  <section>
+</div>
 
-    <div class="wrap">
+</div>
 
-      <div class="section-head">
+</section>
 
-        <span class="section-tag">
-          WHY FAMILIES CHOOSE US
-        </span>
 
-        <h2>
-          An education built on attention, not just attendance
-        </h2>
+<!-- ======================================
+     3. ABOUT SCHOOL
+     4. VISION AND MISSION
+     ====================================== -->
 
-        <p>
-          We keep our classrooms small enough that no child
-          goes unnoticed, and our teaching grounded enough
-          that every lesson connects to real life.
-        </p>
+<section class="section alt" id="about">
 
-      </div>
+<div class="wrap">
 
+<span class="eyebrow">
+Our school
+</span>
 
-      <div class="grid grid-4">
+<h2 class="section-title">
+About us
+</h2>
 
-        <div class="card">
-          <div class="icon-box">📘</div>
-          <h3>Strong fundamentals</h3>
-          <p>
-          "Dedicated Teachers, Inspiring Minds, Shaping Futures", We offer a comprehensive, well-structured English-medium academic programme designed to build a strong foundation of knowledge and lifelong learning skills from Nursery to Class 12. Our curriculum emphasizes conceptual clarity, critical thinking, analytical reasoning, effective communication and practical application of knowledge.
+<p class="intro" id="aboutText"></p>
 
-Through interactive classroom experiences, activity-based learning, innovative teaching methodologies and continuous academic assessment, we encourage students to move beyond rote learning and develop a deeper understanding of every subject.
+<div class="grid">
 
-Our focus is to nurture intellectually curious, confident and independent learners who are academically prepared, technologically aware and ready to excel in an increasingly competitive world.
+<article class="card">
 
-**We don't just prepare students for examinations; we prepare them for opportunities, challenges and success in life.**
-          </p>
-        </div>
+<h3>Vision</h3>
 
+<p id="vision"></p>
 
-        <div class="card">
-          <div class="icon-box">🧑‍🏫</div>
-          <h3>Caring, qualified teachers</h3>
-          <p>
-           Our dedicated team of qualified and experienced teachers believes that every child is unique and deserves individual attention. With a passion for teaching and a commitment to excellence, our educators make learning engaging, meaningful and enjoyable.
+</article>
 
-Beyond classroom teaching, they continuously encourage students to explore their potential, strengthen their abilities, overcome challenges and achieve academic excellence. Through regular progress monitoring, personal guidance and meaningful communication with parents, we ensure that every child's learning journey receives the attention and support it deserves.
 
-**Because great teachers don't just teach lessons — they inspire dreams, build confidence and shape tomorrow's leaders.**
-          </p>
-        </div>
+<article class="card">
 
+<h3>Mission</h3>
 
-        <div class="card">
-          <div class="icon-box">🏟️</div>
-          <h3>Sports &amp; activities</h3>
-          <p>
-            Daily physical education, an annual sports day,
-            and clubs in art, music and public speaking.
-          </p>
-        </div>
+<p id="mission"></p>
 
+</article>
 
-        <div class="card">
-          <div class="icon-box">🛡️</div>
-          <h3>Safe, disciplined campus</h3>
-          <p>
-            A secure, well-supervised campus with a clear
-            code of conduct that students and staff both follow.
-          </p>
-        </div>
 
-      </div>
+<article class="card">
 
-    </div>
-  </section>
+<h3>Values</h3>
 
+<p id="values"></p>
 
+</article>
 
-  <!-- STATISTICS -->
-  <section class="stats-strip">
+</div>
 
-    <div class="wrap">
+</div>
 
-      <div class="grid grid-4">
+</section>
 
-        <div>
-          <div class="stat-num">2000+</div>
-          <div class="stat-label">Students taught since founding</div>
-        </div>
 
-        <div>
-          <div class="stat-num">40+</div>
-          <div class="stat-label">Teaching &amp; support staff</div>
-        </div>
+<!-- ======================================
+     5. ACADEMIC PROGRAMMES
+     ====================================== -->
 
-        <div>
-          <div class="stat-num">12</div>
-          <div class="stat-label">Classes, Nursery to XII</div>
-        </div>
+<section class="section" id="academics">
 
-        <div>
-          <div class="stat-num">20+</div>
-          <div class="stat-label">Years serving Khanjhanpur</div>
-        </div>
+<div class="wrap">
 
-      </div>
+<span class="eyebrow">
+Learning together
+</span>
 
-    </div>
-  </section>
+<h2 class="section-title">
+Academic programmes
+</h2>
 
+<div class="grid" id="programmes"></div>
 
+</div>
 
-  <!-- PRINCIPAL'S MESSAGE SECTION -->
-  <section class="bg-cream">
+</section>
 
-    <div class="wrap">
 
-      <div class="section-head">
+<!-- ======================================
+     6. SCHOOL FACILITIES
+     ====================================== -->
 
-        <span class="section-tag">
-          FROM THE PRINCIPAL'S DESK
-        </span>
+<section class="section alt"
+id="infrastructure">
 
-        <h2>
-          A message to every parent who trusts us with their child
-        </h2>
+<div class="wrap">
 
-      </div>
+<span class="eyebrow">
+Our campus
+</span>
 
+<h2 class="section-title">
+School facilities
+</h2>
 
-      <div class="message-block">
+<div class="grid" id="facilities"></div>
 
-        <!-- PRINCIPAL PHOTO -->
-        <div class="principal-photo-box">
+</div>
 
-          <img
-            src="principal.jpeg"
-            alt="Principal of Sri Ram Dular Model School"
-            class="principal-photo"
-            loading="lazy">
+</section>
 
-        </div>
 
+<!-- ======================================
+     FACULTY
+     ====================================== -->
 
-        <!-- PRINCIPAL MESSAGE -->
-        <div class="principal-content">
+<section class="section" id="faculty">
 
-          <blockquote>
-            "At Sri Ram Dular Model School, we believe that every child is born with unique talents, limitless potential and dreams waiting to take flight. Our mission is not merely to educate children, but to inspire young minds, nurture their abilities and empower them to become confident, compassionate and successful individuals.
+<div class="wrap">
 
-We understand that choosing a school is one of the most important decisions a parent makes. That is why we are committed to providing an environment where every child feels valued, every question is encouraged, every talent is nurtured and every achievement is celebrated.
+<span class="eyebrow">
+Our team
+</span>
 
-For us, education goes far beyond textbooks, examinations and marks. It is about building strong character, developing curiosity, instilling discipline and creating the confidence to face life's challenges.
+<h2 class="section-title">
+Faculty
+</h2>
 
-Together with parents, dedicated teachers and our students, we strive to create a learning community where knowledge meets values, dreams turn into possibilities and every child gets the opportunity to shine.
+<p class="intro" id="facultyText"></p>
 
-**Let us join hands to shape not just successful students, but responsible citizens and remarkable human beings. Your child's bright future is our greatest commitment.**"
-          </blockquote>
+<a class="btn" href="#teacher-details">
 
-          <div class="signer">
-            Principal, Sri Ram Dular Model School
-          </div>
+View teacher details
 
-          <div class="signer-role">
-            M.A., B.Ed.
-          </div>
+</a>
 
-        </div>
+</div>
 
-      </div>
+</section>
 
-    </div>
-  </section>
 
+<!-- ======================================
+     7. ACHIEVEMENTS AND AWARDS
+     8. NEWS AND CIRCULARS
+     ====================================== -->
 
+<section class="section alt" id="student">
 
-  <!-- SCHOOL GALLERY -->
-  <section>
+<div class="wrap">
 
-    <div class="wrap">
+<span class="eyebrow">
+Student corner
+</span>
 
-      <div class="section-head">
+<h2 class="section-title">
 
-        <span class="section-tag">
-          A GLIMPSE OF SCHOOL LIFE
-        </span>
+Achievements, awards and student information
 
-        <h2>
-          Classrooms, playgrounds and celebrations
-        </h2>
+</h2>
 
-        <p>
-          A quick look at everyday life on campus.
-          Visit our
-          <a href="gallery.html"
-             style="color:var(--maroon);font-weight:600;">
-            full gallery
-          </a>
-          for more.
-        </p>
+<div class="grid">
 
-      </div>
+<article class="card">
 
+<h3>Achievements &amp; awards</h3>
 
-      <div class="grid grid-4">
+<p id="achievements"></p>
 
-        <div class="gal-item">
-          <div class="art-block">
-            <span class="art-label">Classroom</span>
-          </div>
-        </div>
+</article>
 
-        <div class="gal-item">
-          <div class="art-block v-gold">
-            <span class="art-label">Annual Day</span>
-          </div>
-        </div>
 
-        <div class="gal-item">
-          <div class="art-block v-maroon">
-            <span class="art-label">Sports Day</span>
-          </div>
-        </div>
+<article class="card">
 
-        <div class="gal-item">
-          <div class="art-block">
-            <span class="art-label">Science Lab</span>
-          </div>
-        </div>
+<h3>Latest news &amp; circulars</h3>
 
-      </div>
+<p id="news"></p>
 
-    </div>
-  </section>
+</article>
 
-  <!-- ADMISSION CALL TO ACTION -->
-  <section class="bg-navy">
 
-    <div class="wrap">
+<article class="card">
 
-      <div class="cta-banner">
+<h3>Student resources</h3>
 
-        <div>
+<p id="resources"></p>
 
-          <h2>
-            Admissions for 2026–27 are now open( 50% Admission fee discount for upcoming session before 1st march 2027)
-          </h2>
+</article>
 
-          <p>
-            Seats are limited in every class.
-            Visit the school or send an enquiry at +91-7830672861
-            to begin the process.
-          </p>
+</div>
 
-        </div>
+</div>
 
-        <a href="admissions.html" class="btn btn-gold">
-          Start Admission Enquiry
-        </a>
+</section>
 
-      </div>
 
-    </div>
-  </section>
+<!-- ======================================
+     9. PHOTO AND VIDEO GALLERY
+     ====================================== -->
+
+<section class="section" id="gallery">
+
+<div class="wrap">
+
+<span class="eyebrow">
+School life
+</span>
+
+<h2 class="section-title">
+Photo and video gallery
+</h2>
+
+<div class="gallery" id="galleryItems"></div>
+
+<p id="videoArea"></p>
+
+</div>
+
+</section>
+
+
+<!-- ======================================
+     ADMISSIONS AND ENQUIRY
+     ====================================== -->
+
+<section class="section alt" id="admissions">
+
+<div class="wrap two">
+
+<div>
+
+<span class="eyebrow">
+Join our school
+</span>
+
+<h2 class="section-title">
+Admissions
+</h2>
+
+<p id="admissionText"></p>
+
+<p>
+Contact the school to confirm current
+admission availability.
+</p>
+
+</div>
+
+
+<form id="enquiry">
+
+<h3>Admission enquiry</h3>
+
+<label class="field">
+
+Parent / guardian name
+
+<input name="name" required>
+
+</label>
+
+
+<label class="field">
+
+Phone number
+
+<input name="phone"
+type="tel"
+required>
+
+</label>
+
+
+<label class="field">
+
+Class interested in
+
+<input name="class" required>
+
+</label>
+
+
+<label class="field">
+
+Message
+
+<textarea name="message"
+rows="3"></textarea>
+
+</label>
+
+
+<button class="btn gold" type="submit">
+
+Prepare email enquiry
+
+</button>
+
+<small>
+
+This opens your email application.
+The enquiry is sent when you send the email.
+
+</small>
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- ======================================
+     MANDATORY PUBLIC DISCLOSURE
+     ALL SECTIONS A TO F
+     ====================================== -->
+
+<section class="disclosure"
+id="mandatory-disclosure">
+
+<div class="wrap">
+
+
+<header class="disclosure-head">
+
+<span class="tag">
+SCHOOL INFORMATION
+</span>
+
+<h1>
+Mandatory Public Disclosure
+</h1>
+
+<p id="disclosureSchool"></p>
+
+</header>
+
+
+<!-- A. GENERAL INFORMATION -->
+
+<h2 class="sub">
+
+A. General Information
+
+</h2>
+
+<div id="generalTable"></div>
+
+
+<!-- B. DOCUMENTS -->
+
+<h2 class="sub">
+
+B. Documents and Information
+
+</h2>
+
+<div class="doc-grid" id="documents"></div>
+
+
+<div class="note">
+
+<strong>Note:</strong>
+
+Upload the prescribed self-attested copies
+and ensure all applicable links are functional.
+
+<span id="docNote"></span>
+
+</div>
+
+
+<!-- C. RESULTS AND ACADEMICS -->
+
+<h2 class="sub">
+
+C. Results and Academics
+
+</h2>
+
+<div class="doc-grid" id="academicDocs"></div>
+
+
+<h3 class="sub">
+
+Result Class X
+
+</h3>
+
+<div id="resultX"></div>
+
+
+<h3 class="sub">
+
+Result Class XII (if applicable)
+
+</h3>
+
+<div id="resultXII"></div>
+
+
+<!-- D. TEACHING STAFF -->
+
+<h2 class="sub">
+
+D. Teaching Staff
+
+</h2>
+
+<div id="staffTable"></div>
+
+
+<!-- E. INFRASTRUCTURE -->
+
+<h2 class="sub">
+
+E. School Infrastructure
+
+</h2>
+
+<div id="infraTable"></div>
+
+<p id="inspection"></p>
+
+
+<!-- F. TEACHER DETAILS -->
+
+<h2 class="sub" id="teacher-details">
+
+F. Teacher Details
+
+</h2>
+
+<div id="teacherTable"></div>
+
+
+<a class="back" href="#home">
+
+↑ Back to homepage
+
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ======================================
+     10. CONTACT INFORMATION
+     ====================================== -->
+
+<section class="section" id="contact">
+
+<div class="wrap contact-grid">
+
+<div>
+
+<span class="eyebrow">
+Get in touch
+</span>
+
+<h2 class="section-title">
+Contact us
+</h2>
+
+<p id="contactAddress"></p>
+
+<p>
+
+<a id="contactPhone"></a>
+
+<br>
+
+<a id="contactEmail"></a>
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>School office</h3>
+
+<p id="officeText"></p>
+
+<br>
+
+<a class="btn"
+id="mapLink"
+target="_blank"
+rel="noopener">
+
+Open location in Google Maps
+
+</a>
+
+</div>
+
+</div>
+
+</section>
 
 </main>
 
 
+<!-- ======================================
+     FOOTER
+     ====================================== -->
 
-<!-- FOOTER -->
-<footer class="site-footer">
+<footer class="footer">
 
-  <div class="wrap">
+<div class="wrap">
 
-    <div class="footer-grid">
+<div class="grid">
 
+<div>
 
-      <!-- SCHOOL DETAILS -->
-      <div>
+<h3 id="footerName"></h3>
 
-        <div class="footer-brand">
+<small id="footerAddress"></small>
 
-          <div class="emblem">
-            <span>SRD</span>
-          </div>
-
-          <div class="school-name">
-            Sri Ram Dular Model School
-          </div>
-
-        </div>
-
-        <p>
-          **Building Bright Futures Through Quality Education**
-
-At Sri Ram Dular Model School, Khanjhanpur, Azamgarh, we believe every child has the potential to achieve greatness. We provide a supportive and inspiring learning environment where young minds grow with knowledge, confidence, creativity and strong moral values.
-
-From Nursery to Class 12, our focus goes beyond textbooks and examinations. We encourage curiosity, develop critical thinking, nurture individual talents and prepare students to face tomorrow's challenges with confidence.
-
-With dedicated teachers, a strong academic foundation, personal attention and a commitment to discipline, we work hand in hand with parents to shape responsible, confident and successful individuals.
-
-**Give your child the foundation for a brighter tomorrow. Join the Sri Ram Dular Model School family!**
-        </p>
-
-      </div>
+</div>
 
 
-      <!-- QUICK LINKS -->
-      <div>
+<div>
 
-        <h4>Quick Links</h4>
+<strong>Quick links</strong>
 
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="academics.html">Academics</a></li>
-          <li><a href="admissions.html">Admissions</a></li>
-          <li><a href="facilities.html">Facilities</a></li>
-        </ul>
+<a href="#about">About us</a>
 
-      </div>
+<a href="#admissions">Admissions</a>
 
+<a href="#mandatory-disclosure">
 
-      <!-- MORE LINKS -->
-      <div>
+Mandatory Public Disclosure
 
-        <h4>More</h4>
+</a>
 
-        <ul>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="admissions.html#fees">Fee Structure</a></li>
-          <li><a href="contact.html#map">Location &amp; Map</a></li>
-        </ul>
-
-      </div>
+</div>
 
 
-      <!-- CONTACT -->
-      <div>
+<div>
 
-        <h4>Contact</h4>
+<strong>Contact</strong>
 
-        <ul>
+<a id="footerPhone"></a>
 
-          <li>
-            Khanjhanpur, Azamgarh<br>
-            Uttar Pradesh, India
-          </li>
+<a id="footerEmail"></a>
 
-          <li>
-            <a href="tel:+917830672861">
-              +91 7830672861
-            </a>
-          </li>
+</div>
 
-          <li>
-            <a href="mailto:ms.spyadav@rediffmail.com">
-              ms.spyadav@rediffmail.com
-            </a>
-          </li>
+</div>
 
-        </ul>
+<hr>
 
-      </div>
+<small>
 
-    </div>
+© <span id="year"></span>
 
+Shree Ram Dular Model School.
 
-    <!-- COPYRIGHT -->
-    <div class="footer-bottom">
+All rights reserved.
 
-      <span>
-        © 2026 Sri Ram Dular Model School,
-        Khanjhanpur, Azamgarh. All rights reserved.
-      </span>
-      <span>
-        Website by the school administration
-      </span>
+</small>
 
-    </div>
-  </div>
+</div>
+
 </footer>
-<!-- JAVASCRIPT -->
-<script src="js/main.js"></script>
+
+
+<!-- ======================================
+     JAVASCRIPT AND EDITABLE SCHOOL DATA
+     ====================================== -->
+
+<script>
+
+/* =====================================================
+   IMPORTANT
+
+   CHANGE YOUR SCHOOL INFORMATION HERE.
+
+   YOU DO NOT NEED TO CHANGE THE WEBSITE DESIGN
+   TO UPDATE THE INFORMATION.
+
+   SAVE AND COMMIT THE FILE TO GITHUB.
+   ===================================================== */
+
+const school = {
+
+
+/* ======================================
+   BASIC SCHOOL INFORMATION
+   ====================================== */
+
+name: "SHREE RAM DULAR MODEL SCHOOL",
+
+address:
+"Khanja Halt Road, Bantariya, Phoolpur, Azamgarh, Uttar Pradesh - 223222",
+
+principal: "Mrs. PRATIMA YADAV",
+
+qualification: "M.A., B.ED",
+
+phone: "8756123013",
+
+email: "Surendraprasad13046@gmail.com",
+
+/* Add official numbers when confirmed */
+
+affiliation: "",
+
+schoolCode: "",
+
+
+/* ======================================
+   HOMEPAGE CONTENT
+   ====================================== */
+
+heroText:
+
+"A welcoming school community committed to learning, discipline, character and the development of every child.",
+
+
+principalMessage:
+
+"We believe that education should build knowledge, confidence, good character and curiosity. We work together with families to support every student.",
+
+
+about:
+
+"Our school aims to provide a supportive environment where children learn, grow and develop their abilities.",
+
+
+vision:
+
+"To nurture confident, responsible and lifelong learners.",
+
+
+mission:
+
+"To support academic learning, good values and all-round development.",
+
+
+values:
+
+"Respect, discipline, integrity, curiosity and care for others.",
+
+
+/* ======================================
+   ACADEMIC PROGRAMMES
+   ====================================== */
+
+programmes: [
+
+[
+"Foundational learning",
+
+"Age-appropriate activities and basic literacy and numeracy."
+],
+
+[
+"School academics",
+
+"Classroom learning, regular assessment and subject understanding."
+],
+
+[
+"Student development",
+
+"Opportunities for communication, creativity and participation."
+]
+
+],
+
+
+/* ======================================
+   SCHOOL FACILITIES
+   ====================================== */
+
+facilities: [
+
+[
+"Classrooms",
+
+"14 classrooms; size recorded as 47 sq. m."
+],
+
+[
+"Laboratories",
+
+"6 laboratories; size recorded as 56 sq. m."
+],
+
+[
+"Internet",
+
+"Available"
+],
+
+[
+"Girls' toilets",
+
+"4"
+],
+
+[
+"Boys' toilets",
+
+"4"
+],
+
+[
+"Campus",
+
+"6010 sq. m."
+]
+
+],
+
+
+/* ======================================
+   FACULTY AND STUDENT CORNER
+   ====================================== */
+
+facultyText:
+
+"Teaching staff information is available in the public disclosure section.",
+
+
+achievements:
+
+"Add verified school achievements and awards here.",
+
+
+news:
+
+"Add current notices and circulars here after approval.",
+
+
+resources:
+
+"Add student resources, timetable or circular links here.",
+
+
+/* ======================================
+   ADMISSIONS
+   ====================================== */
+
+admission:
+
+"Please contact the school office for current admission information and eligibility.",
+
+
+office:
+
+"Please contact the school office for visiting hours.",
+
+
+/* ======================================
+   SCHOOL PHOTOS AND VIDEO
+   ====================================== */
+
+heroImage: "school-photo.jpg",
+
+
+gallery: [
+
+[
+"principal.jpeg",
+"Principal"
+]
+
+/* ADD MORE PHOTOS LIKE THIS:
+
+,["classroom.jpg", "Classroom"]
+
+,["school-building.jpg", "School building"]
+
+,["sports-day.jpg", "Sports day"]
+
+,["laboratory.jpg", "Science laboratory"]
+
+*/
+
+],
+
+
+galleryVideo: "",
+
+inspectionVideo: "",
+
+
+/* ======================================
+   B. DOCUMENTS AND INFORMATION
+
+   ADD YOUR ACTUAL PDF LINKS HERE.
+
+   Keep the document name and description.
+   Replace the last "" with your PDF link.
+   ====================================== */
+
+docs: [
+
+
+/* B1 */
+
+[
+
+"B1. Affiliation / Upgradation Letter",
+
+"Affiliation letter and recent extension, if any.",
+
+""
+
+],
+
+
+/* B2 */
+
+[
+
+"B2. Society / Trust Registration Certificate",
+
+"Registration and renewal certificate.",
+
+"https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%202%20COPIES%20OF%20SOCIETIES.pdf"
+
+],
+
+
+/* B3 */
+
+[
+
+"B3. No Objection Certificate (NOC)",
+
+"State Government / UT NOC, if applicable.",
+
+""
+
+],
+
+
+/* B4 */
+
+[
+
+"B4. Recognition Certificate",
+
+"Recognition under RTE Act, 2009 and renewal, if applicable.",
+
+"https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%204%20COPIES%20OF%20RECOGNITION%20CERTIFICATE2.pdf"
+
+],
+
+
+/* B5 */
+
+[
+
+"B5. Building Safety Certificate",
+
+"Valid building safety certificate.",
+
+""
+
+],
+
+
+/* B6 */
+
+[
+
+"B6. Fire Safety Certificate",
+
+"Valid fire safety certificate.",
+
+""
+
+],
+
+
+/* B7 */
+
+[
+
+"B7. DEO Certificate / Self Certification",
+
+"Self certification submitted for affiliation or extension.",
+
+"https://raw.githubusercontent.com/Gcyadav1983/srd/main/B%207%20COPY%20OF%20THE%20SELF%20CERTIFICATION.pdf"
+
+],
+
+
+/* B8 */
+
+[
+
+"B8. Water, Health and Sanitation Certificates",
+
+"Valid water, health and sanitation certificates.",
+
+""
+
+]
+
+],
+
+
+/* ======================================
+   C. RESULTS AND ACADEMICS
+   ====================================== */
+
+academicDocs: [
+
+
+[
+
+"C1. Fee Structure",
+
+"School fee structure.",
+
+""
+
+],
+
+
+[
+
+"C2. Annual Academic Calendar",
+
+"Annual academic calendar.",
+
+""
+
+],
+
+
+[
+
+"C3. School Management Committee",
+
+"List of SMC members.",
+
+""
+
+],
+
+
+[
+
+"C4. PTA Members",
+
+"Parents Teachers Association members.",
+
+""
+
+],
+
+
+[
+
+"C5. Last Three-Year Board Results",
+
+"Board examination results as applicable.",
+
+""
+
+]
+
+],
+
+
+/* ======================================
+   D. TEACHING STAFF
+
+   UPDATE THESE VALUES WHEN REQUIRED.
+   ====================================== */
+
+staff: [
+
+["Principal", "Mrs. PRATIMA YADAV"],
+
+["Total number of teachers", "24"],
+
+["PGT", "0"],
+
+["TGT", "6"],
+
+["PRT", "8"],
+
+["Teacher-section ratio", "1:1.5"],
+
+["Special educator", "1"],
+
+["Counsellor and wellness teacher", "1"]
+
+],
+
+
+/* ======================================
+   CLASS X BOARD RESULTS
+
+   ADD THREE YEARS WHEN AVAILABLE.
+
+   FORMAT:
+
+   [YEAR, REGISTERED, PASSED, PASS %, REMARKS]
+
+   EXAMPLE ONLY:
+
+   ["2025", "100", "98", "98%", "Good"]
+
+   REMOVE THE EXAMPLE OR REPLACE WITH
+   ACTUAL VERIFIED RESULTS.
+   ====================================== */
+
+resultsX: [
+
+],
+
+
+/* ======================================
+   CLASS XII BOARD RESULTS
+   ====================================== */
+
+resultsXII: [
+
+],
+
+
+/* ======================================
+   E. SCHOOL INFRASTRUCTURE
+   ====================================== */
+
+infrastructure: [
+
+[
+"Total campus area (sq. m.)",
+"6010"
+],
+
+[
+"Number and size of classrooms (sq. m.)",
+"14 & 47"
+],
+
+[
+"Number and size of laboratories including computer labs (sq. m.)",
+"6 & 56"
+],
+
+[
+"Internet facility",
+"YES"
+],
+
+[
+"Number of girls' toilets",
+"4"
+],
+
+[
+"Number of boys' toilets",
+"4"
+]
+
+],
+
+
+/* ======================================
+   F. TEACHER DETAILS
+
+   ADD EVERY TEACHER HERE.
+
+   FORMAT:
+
+   ["NAME", "DESIGNATION", "QUALIFICATION"]
+
+   ====================================== */
+
+teachers: [
+
+[
+"PRATIMA YADAV",
+"PRINCIPAL",
+"M.A., B.ED"
+]
+
+/* EXAMPLE FOR ADDING MORE TEACHERS:
+
+,[
+"ACTUAL TEACHER NAME",
+"TGT",
+"M.A., B.Ed."
+]
+
+,[
+"ACTUAL TEACHER NAME",
+"PRT",
+"B.A., B.Ed."
+]
+
+*/
+
+]
+
+
+};
+
+
+/* ======================================
+   END OF EDITABLE SCHOOL INFORMATION
+   ====================================== */
+
+
+
+/* ======================================
+   AUTOMATIC WEBSITE FUNCTIONS
+
+   YOU NORMALLY DO NOT NEED TO EDIT
+   THE CODE BELOW.
+   ====================================== */
+
+const $ = id => document.getElementById(id);
+
+
+/* Protect text displayed in HTML */
+
+const esc = v =>
+
+String(v ?? "").replace(
+
+/[&<>"']/g,
+
+c => ({
+
+"&": "&amp;",
+
+"<": "&lt;",
+
+">": "&gt;",
+
+'"': "&quot;",
+
+"'": "&#39;"
+
+}[c])
+
+);
+
+
+/* Set text automatically */
+
+const set = (id, value) => {
+
+$(id).textContent = value || "";
+
+};
+
+
+/* Allow normal website and PDF links */
+
+const safeURL = u => {
+
+try {
+
+const x = new URL(u, location.href);
+
+return ["http:", "https:"].includes(x.protocol)
+
+? x.href
+
+: "";
+
+}
+
+catch {
+
+return "";
+
+}
+
+};
+
+
+/* Phone and email links */
+
+function contact(id, value, type) {
+
+const a = $(id);
+
+a.textContent = value;
+
+a.href = type + value;
+
+}
+
+
+/* Automatically create disclosure tables */
+
+function table(id, headers, rows) {
+
+const data = rows.length
+
+? rows.map(
+
+(r, i) => [i + 1, ...r]
+
+)
+
+: [[
+
+1,
+
+...headers.slice(1).map(() => "—")
+
+]];
+
+
+$(id).innerHTML =
+
+'<div class="table-wrap">' +
+
+'<table>' +
+
+'<thead><tr>' +
+
+headers.map(
+
+h => '<th scope="col">' +
+
+esc(h) +
+
+'</th>'
+
+).join("") +
+
+'</tr></thead>' +
+
+'<tbody>' +
+
+data.map(
+
+r => '<tr>' +
+
+r.map(
+
+v => '<td>' +
+
+esc(v || "—") +
+
+'</td>'
+
+).join("") +
+
+'</tr>'
+
+).join("") +
+
+'</tbody></table></div>';
+
+}
+
+
+/* Automatically create PDF cards */
+
+function cards(id, items) {
+
+$(id).innerHTML = items.map(
+
+([title, desc, url]) => {
+
+const u = url ? safeURL(url) : "";
+
+return (
+
+'<article class="doc">' +
+
+'<span class="pdf">PDF</span>' +
+
+'<h3>' + esc(title) + '</h3>' +
+
+'<p>' + esc(desc) + '</p>' +
+
+'<div class="doc-actions">' +
+
+(
+
+u
+
+? '<a href="' + esc(u) +
+
+'" target="_blank" rel="noopener">' +
+
+'View PDF ↗</a>' +
+
+'<a class="download" href="' +
+
+esc(u) +
+
+'" download>Download ↓</a>'
+
+:
+
+'<span class="pending">' +
+
+'Document link not provided' +
+
+'</span>'
+
+) +
+
+'</div></article>'
+
+);
+
+}
+
+).join("");
+
+}
+
+
+/* Automatically create homepage cards */
+
+function smallCards(id, items) {
+
+$(id).innerHTML = items.map(
+
+([h, p]) =>
+
+'<article class="card">' +
+
+'<h3>' + esc(h) + '</h3>' +
+
+'<p>' + esc(p) + '</p>' +
+
+'</article>'
+
+).join("");
+
+}
+
+
+/* ======================================
+   HEADER INFORMATION
+   ====================================== */
+
+set("brandName", school.name);
+
+set(
+
+"affiliationLabel",
+
+school.affiliation
+
+? "CBSE affiliation: " + school.affiliation
+
+: "Phoolpur, Azamgarh, Uttar Pradesh"
+
+);
+
+set("topAddress", school.address);
+
+contact("topPhone", school.phone, "tel:");
+
+contact("topEmail", school.email, "mailto:");
+
+
+
+/* ======================================
+   HOMEPAGE INFORMATION
+   ====================================== */
+
+set("heroTitle", school.name);
+
+set("heroText", school.heroText);
+
+$("heroImage").src = school.heroImage;
+
+set("principalMessage", school.principalMessage);
+
+set("principalName", school.principal);
+
+set(
+
+"principalQualification",
+
+school.qualification
+
+);
+
+set("aboutText", school.about);
+
+set("vision", school.vision);
+
+set("mission", school.mission);
+
+set("values", school.values);
+
+smallCards("programmes", school.programmes);
+
+smallCards("facilities", school.facilities);
+
+set("facultyText", school.facultyText);
+
+set("achievements", school.achievements);
+
+set("news", school.news);
+
+set("resources", school.resources);
+
+set("admissionText", school.admission);
+
+set("officeText", school.office);
+
+
+
+/* ======================================
+   PHOTO GALLERY
+   ====================================== */
+
+$("galleryItems").innerHTML =
+
+school.gallery.map(
+
+([src, label]) => {
+
+const u = safeURL(src);
+
+return u
+
+? '<figure>' +
+
+'<img src="' + esc(u) +
+
+'" alt="' + esc(label) +
+
+'" loading="lazy" ' +
+
+'onerror="this.hidden=true">' +
+
+'<figcaption>' + esc(label) +
+
+'</figcaption>' +
+
+'</figure>'
+
+: "";
+
+}
+
+).join("")
+
+|| "<p>Gallery photographs can be added here.</p>";
+
+
+
+/* GALLERY VIDEO */
+
+if (school.galleryVideo) {
+
+const a = document.createElement("a");
+
+a.href = safeURL(school.galleryVideo);
+
+a.textContent = "Watch school video";
+
+a.target = "_blank";
+
+a.rel = "noopener";
+
+$("videoArea").append(a);
+
+}
+
+
+
+/* ======================================
+   A. GENERAL INFORMATION TABLE
+   ====================================== */
+
+set(
+
+"disclosureSchool",
+
+school.name + " — " + school.address
+
+);
+
+
+table(
+
+"generalTable",
+
+[
+
+"S.No.",
+
+"Information",
+
+"Details"
+
+],
+
+[
+
+[
+
+"Name of school",
+
+school.name
+
+],
+
+[
+
+"Affiliation number",
+
+school.affiliation
+
+],
+
+[
+
+"School code",
+
+school.schoolCode
+
+],
+
+[
+
+"Complete address with PIN code",
+
+school.address
+
+],
+
+[
+
+"Principal name and qualification",
+
+school.principal + ", " +
+
+school.qualification
+
+],
+
+[
+
+"School email ID",
+
+school.email
+
+],
+
+[
+
+"Contact details",
+
+school.phone
+
+]
+
+]
+
+);
+
+
+
+/* ======================================
+   B. DOCUMENTS
+   ====================================== */
+
+cards("documents", school.docs);
+
+set(
+
+"docNote",
+
+"The school is responsible for confirming document authenticity and current validity."
+
+);
+
+
+
+/* ======================================
+   C. ACADEMIC DOCUMENTS AND RESULTS
+   ====================================== */
+
+cards(
+
+"academicDocs",
+
+school.academicDocs
+
+);
+
+
+const resultHeaders = [
+
+"S.No.",
+
+"Year",
+
+"Registered students",
+
+"Students passed",
+
+"Pass percentage",
+
+"Remarks"
+
+];
+
+
+table(
+
+"resultX",
+
+resultHeaders,
+
+school.resultsX
+
+);
+
+
+table(
+
+"resultXII",
+
+resultHeaders,
+
+school.resultsXII
+
+);
+
+
+
+/* ======================================
+   D. TEACHING STAFF
+   ====================================== */
+
+table(
+
+"staffTable",
+
+[
+
+"S.No.",
+
+"Information",
+
+"Details"
+
+],
+
+school.staff
+
+);
+
+
+
+/* ======================================
+   E. SCHOOL INFRASTRUCTURE
+   ====================================== */
+
+table(
+
+"infraTable",
+
+[
+
+"S.No.",
+
+"Information",
+
+"Details"
+
+],
+
+school.infrastructure
+
+);
+
+
+/* SCHOOL INSPECTION VIDEO */
+
+if (school.inspectionVideo) {
+
+const a = document.createElement("a");
+
+a.href = safeURL(school.inspectionVideo);
+
+a.textContent =
+
+"Watch school infrastructure inspection video";
+
+a.target = "_blank";
+
+a.rel = "noopener";
+
+$("inspection").append(a);
+
+}
+
+else {
+
+set(
+
+"inspection",
+
+"School inspection video link: Not provided."
+
+);
+
+}
+
+
+
+/* ======================================
+   F. TEACHER DETAILS
+   ====================================== */
+
+table(
+
+"teacherTable",
+
+[
+
+"S.No.",
+
+"Teacher name",
+
+"Designation",
+
+"Qualification"
+
+],
+
+school.teachers
+
+);
+
+
+
+/* ======================================
+   CONTACT INFORMATION
+   ====================================== */
+
+set(
+
+"contactAddress",
+
+school.address
+
+);
+
+contact(
+
+"contactPhone",
+
+school.phone,
+
+"tel:"
+
+);
+
+contact(
+
+"contactEmail",
+
+school.email,
+
+"mailto:"
+
+);
+
+
+$("mapLink").href =
+
+"https://www.google.com/maps/search/?api=1&query=" +
+
+encodeURIComponent(school.address);
+
+
+
+/* ======================================
+   FOOTER INFORMATION
+   ====================================== */
+
+set("footerName", school.name);
+
+set("footerAddress", school.address);
+
+contact(
+
+"footerPhone",
+
+school.phone,
+
+"tel:"
+
+);
+
+contact(
+
+"footerEmail",
+
+school.email,
+
+"mailto:"
+
+);
+
+set(
+
+"year",
+
+new Date().getFullYear()
+
+);
+
+
+
+/* ======================================
+   MOBILE NAVIGATION MENU
+   ====================================== */
+
+$("menuToggle").addEventListener(
+
+"click",
+
+() => {
+
+const open =
+
+$("mainNav").classList.toggle("open");
+
+$("menuToggle").setAttribute(
+
+"aria-expanded",
+
+String(open)
+
+);
+
+}
+
+);
+
+
+$("mainNav").addEventListener(
+
+"click",
+
+e => {
+
+if (e.target.tagName === "A") {
+
+$("mainNav").classList.remove("open");
+
+$("menuToggle").setAttribute(
+
+"aria-expanded",
+
+"false"
+
+);
+
+}
+
+}
+
+);
+
+
+
+/* ======================================
+   ADMISSION EMAIL ENQUIRY
+
+   THIS OPENS THE USER'S EMAIL APPLICATION.
+
+   NO DATABASE OR SERVER IS REQUIRED.
+   ====================================== */
+
+$("enquiry").addEventListener(
+
+"submit",
+
+e => {
+
+e.preventDefault();
+
+const f = new FormData(e.currentTarget);
+
+const body =
+
+"Parent/guardian: " + f.get("name") +
+
+"\nPhone: " + f.get("phone") +
+
+"\nClass: " + f.get("class") +
+
+"\nMessage: " + f.get("message");
+
+
+location.href =
+
+"mailto:" + school.email +
+
+"?subject=" +
+
+encodeURIComponent("Admission enquiry") +
+
+"&body=" +
+
+encodeURIComponent(body);
+
+}
+
+);
+
+
+</script>
 
 </body>
+
 </html>
